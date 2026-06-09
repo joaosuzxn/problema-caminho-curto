@@ -1,0 +1,85 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 24px;
+  line-height: 1.5;
+}
+
+h1 { font-size: 1.6rem; margin-bottom: 4px; }
+h1 span { color: #38bdf8; }
+p.sub { color: #94a3b8; margin-bottom: 20px; }
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+
+.card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 18px;
+}
+.card h2 { font-size: 1rem; margin-bottom: 12px; color: #cbd5e1; }
+
+svg { width: 100%; height: auto; display: block; }
+
+/* Arestas */
+.edge { stroke: #475569; stroke-width: 3; transition: stroke .3s, stroke-width .3s; }
+.edge.relax { stroke: #fbbf24; stroke-width: 5; }
+.edge.path { stroke: #22c55e; stroke-width: 6; }
+.edge-label {
+  fill: #cbd5e1; font-size: 14px; font-weight: 600;
+  paint-order: stroke; stroke: #1e293b; stroke-width: 4px;
+}
+
+/* Nos */
+.node-circle {
+  fill: #334155; stroke: #64748b; stroke-width: 3;
+  transition: fill .3s, stroke .3s;
+}
+.node-circle.origin { fill: #0ea5e9; stroke: #7dd3fc; }
+.node-circle.current { fill: #f59e0b; stroke: #fde68a; }
+.node-circle.visited { fill: #15803d; stroke: #4ade80; }
+.node-label { fill: #f8fafc; font-size: 18px; font-weight: 700; text-anchor: middle; }
+.node-dist { fill: #fcd34d; font-size: 13px; font-weight: 700; text-anchor: middle; }
+
+/* Controles */
+.controls { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+button {
+  background: #38bdf8; color: #0f172a; border: none;
+  padding: 9px 16px; border-radius: 8px; font-weight: 700;
+  cursor: pointer; font-size: .9rem; transition: background .2s;
+}
+button:hover { background: #7dd3fc; }
+button:disabled { background: #475569; color: #94a3b8; cursor: not-allowed; }
+button.ghost { background: #334155; color: #e2e8f0; }
+button.ghost:hover { background: #475569; }
+
+/* Tabela de distancias */
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { padding: 7px 6px; text-align: center; border-bottom: 1px solid #334155; }
+th { color: #94a3b8; font-weight: 600; }
+tr.current-row { background: rgba(245, 158, 11, .15); }
+tr.visited-row td:first-child { color: #4ade80; }
+.badge { font-size: .7rem; padding: 1px 6px; border-radius: 6px; font-weight: 700; }
+.badge.visited { background: #15803d; color: #dcfce7; }
+.badge.current { background: #f59e0b; color: #451a03; }
+
+/* Log de passos */
+#log {
+  font-size: .85rem; color: #cbd5e1; min-height: 48px;
+  background: #0f172a; border-radius: 8px; padding: 12px;
+  border-left: 3px solid #38bdf8;
+}
+
+/* Legenda */
+.legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; font-size: .8rem; color: #94a3b8; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dijkstra - Caminho Mais Curto</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Algoritmo de <span>Dijkstra</span></h1>
+  <p class="sub">Visualizacao do problema do caminho mais curto</p>
+
+  <div class="layout">
+    <!-- Coluna do grafo -->
+    <div class="card">
+      <h2>Grafo</h2>
+      <svg id="canvas" viewBox="0 0 560 420"></svg>
+
+      <div class="controls">
+        <button id="btnPlay">Iniciar</button>
+        <button id="btnReset" class="ghost">Reiniciar</button>
+      </div>
+      <div id="log">Clique em <b>Iniciar</b> para o algoritmo de Dijkstra comecar a calcular o caminho mais curto a partir do vertice <b>A</b>.</div>
+
+      <div class="legend">
+        <span><i class="dot" style="background:#0ea5e9"></i> Origem</span>
+        <span><i class="dot" style="background:#f59e0b"></i> Sendo processado</span>
+        <span><i class="dot" style="background:#15803d"></i> Finalizado</span>
+        <span><i class="dot" style="background:#fbbf24"></i> Aresta relaxada</span>
+        <span><i class="dot" style="background:#22c55e"></i> Caminho final</span>
+      </div>
+    </div>
+
+    <!-- Coluna da tabela -->
+    <div class="card">
+      <h2>Tabela de distancias (a partir de A)</h2>
+      <table id="distTable">
+        <thead>
+          <tr><th>Vertice</th><th>Dist.</th><th>Anterior</th><th>Status</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 1) a logica do algoritmo (parte avaliada) -->
+  <script src="dijkstra.js"></script>
+  <!-- 2) a visualizacao, que usa a logica acima -->
+  <script src="script.js"></script>
+</body>
+</html>
